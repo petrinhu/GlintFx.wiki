@@ -63,10 +63,10 @@ section for what is still being built.
   Linux and Windows, and actually drawing something.
 - **[API Reference: Main Loop](API-Main-Loop)** - the piece that keeps
   calling your own code once per frame and presents at whatever cadence
-  the display can sustain. Proven live against a real Linux compositor
-  today; the same tests exist and compile for Windows but have not been
-  run by a server yet - the page says exactly which part of the promise
-  that still leaves undeclared.
+  the display can sustain. Proven live on both Linux and Windows today,
+  including a real minimized-then-restored window on Windows - the page
+  says exactly which few effects still have no live proof on either
+  system.
 - **[API Reference: Node View](API-Node-View)** - the one contract from
   the future style engine that is already public and stable: the table
   of callbacks your own UI tree implements so glintfx can inspect it.

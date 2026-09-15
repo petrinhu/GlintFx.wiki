@@ -106,17 +106,32 @@ wins.
 ## What is proven live, and what is only declared
 
 Every promise above is built and tested without needing a real display,
-window or graphics context. What is proven **live**, against a real
-compositor, today, is Linux only: a real window is hidden and shown again,
-ticked, measured for CPU use and for whether anything draws while hidden.
-The identical tests exist and compile for Windows, registered the same way,
-but as of this writing no server has executed them yet.
+window or graphics context first. On top of that, the identical tests run
+through the public API alone, against a real display, window and graphics
+context, on both Linux (inside an isolated container, against a real
+compositor) and Windows - most recently in [CI run `34975391524`](https://github.com/petrinhu/GlintFx/actions/runs/34975391524),
+over the exact commit the `v0.4.0.0` tag marks, all jobs green including
+every Windows job and the Linux/Windows parity job.
 
-**Recovering after a minimized window is restored has no live proof on
-either system today** - stated here rather than left for you to discover by
-surprise. The full, row-by-row account of what is proven, what is only
-measured, and what is a declared absence (a real graphics board, vsync
-locked to a real monitor, occlusion by another window, focus loss) is
+**Proven live on both systems:** ticks arrive in an unbroken sequence
+starting at 1; the very first tick reports zero elapsed time; a minimized
+window is not drawn into while it stays hidden; `run()` ends cleanly the
+moment your own `on_frame` says to; a moved-from loop handle is refused by
+name.
+
+**Proven live on Windows only, so far: recovering after a minimized window
+is restored** - `SW_RESTORE` genuinely restores a minimized window with no
+compositor to negotiate with, and the loop was measured drawing again
+right afterward. This is the first time this project has measured that
+recovery anywhere. On Linux, the isolated compositor this project's test
+container uses never restores a minimized window at all, so recovery stays
+structurally undemonstrated there - a limit of what that test environment
+can provoke, not a gap left unaddressed.
+
+**Still undemonstrated on either system:** occlusion by another window, and
+focus loss - nothing in this project's test setup provokes either today.
+The full, row-by-row account of every promise above, including exactly
+which test proves each one and any caveat attached to it, is
 [`docs/gl-loop-portability-matrix.md`](https://github.com/petrinhu/GlintFx/blob/main/docs/gl-loop-portability-matrix.md) -
 read that table, not this paragraph, before depending on any one of them.
 
