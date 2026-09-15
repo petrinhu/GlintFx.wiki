@@ -176,5 +176,8 @@ int main() {
 
 - [API Reference: Window and Display](API-Window-and-Display) - opening
   the window a graphics context is built on top of.
+- [API Reference: Main Loop](API-Main-Loop) - the next piece: keeps
+  calling your own code once per frame and presents through this
+  context, including honoring `frame_rate_cap` above.
 - [API Reference: Core](API-Core) - the error-handling pattern used
   throughout this page.
