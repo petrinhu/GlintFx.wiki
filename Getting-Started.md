@@ -254,11 +254,13 @@ yet, is in [API Reference: Graphics Context](API-Graphics-Context) and
 [API Reference: Main Loop](API-Main-Loop).
 
 **What this program still cannot do.** There is no keyboard, mouse or
-gamepad input yet, anywhere in glintfx - a loop like this one has no way
-to learn that a key was pressed. There is also no 2D drawing API (shapes,
-images, text) yet: the only thing drawn above is a solid clear color,
-using raw OpenGL calls looked up by name, because glintfx's own 2D
-renderer is not built yet. See the main README's ["Status"](https://github.com/petrinhu/GlintFx#status-pre-10-under-active-construction)
+gamepad input yet, anywhere in glintfx: a loop like this one has no way
+to learn that a key was pressed. The program above paints the whole
+window one color with raw OpenGL calls, which is the smallest possible
+drawing. glintfx also has its own 2D renderer, which draws filled
+rectangles and quadrilaterals (four-cornered shapes) for you; see
+[API Reference: Draw 2D](API-Draw-2D). It does not draw images or text
+yet. See the main README's ["Status"](https://github.com/petrinhu/GlintFx#status-pre-10-under-active-construction)
 section for the current, dated list of what exists.
 
 ## If something does not work

@@ -7,6 +7,8 @@ whatever cadence the display can sustain, honors a frame-rate cap if you
 asked for one, and sleeps instead of spinning the CPU while the window is
 not visible. Same public API on Linux and Windows.
 
+**If you pinned a version older than `v0.6.1.0`:** from `v0.4.0.0` through `v0.6.0.0`, on Linux (Wayland), a window driven by this loop shows its first frame and then never shows another one. Windows was not affected. `v0.6.1.0` fixes it and changes nothing else; see the `[0.6.1.0]` section of [`CHANGELOG.md`](https://github.com/petrinhu/GlintFx/blob/main/CHANGELOG.md), and [Pinning a Version](Pinning-a-Version) for how to move to it.
+
 Before reading this page, read [API Reference: Core](API-Core)'s "Error
 handling" section, [API Reference: Window and Display](API-Window-and-Display)
 and [API Reference: Graphics Context](API-Graphics-Context) - a loop is

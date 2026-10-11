@@ -33,13 +33,16 @@ since each one assumes you already have what the previous one opens:
    code, once per frame, for as long as the program runs: pumping the
    system's events, telling you whether this frame should draw, and
    presenting what you drew.
+5. **2D renderer** - opened over a graphics context. It draws filled
+   rectangles and quadrilaterals (shapes with four corners) inside the
+   frames the main loop asks you to draw.
 
-Each of those four is documented on its own wiki page, in this same order:
-[Window and Display](API-Window-and-Display), [Graphics Context](API-Graphics-Context),
-[Main Loop](API-Main-Loop). What still has no page here, because it has no
-public API yet, is everything a finished program would also need:
-keyboard, mouse and gamepad input, 2D drawing itself (shapes, images,
-text), sound, and loading files from disk - see the main README's
+Each of those pieces is documented on its own wiki page, in this same
+order: [Window and Display](API-Window-and-Display), [Graphics Context](API-Graphics-Context),
+[Main Loop](API-Main-Loop), [Draw 2D](API-Draw-2D). What still has no
+public API, and so no page here, is the rest of what a finished program
+would need: keyboard, mouse and gamepad input, drawing images and text,
+sound, and decoding image, font and sound files. See the main README's
 ["Status"](https://github.com/petrinhu/GlintFx#status-pre-10-under-active-construction)
 section for the current, dated list of what exists versus what is only
 planned.

@@ -67,6 +67,10 @@ section for what is still being built.
   including a real minimized-then-restored window on Windows - the page
   says exactly which few effects still have no live proof on either
   system.
+- **[API Reference: Draw 2D](API-Draw-2D)** - filled rectangles and
+  quadrilaterals (four-cornered shapes) drawn into a graphics context, in
+  layers, in as few draw calls (one instruction sent to the graphics card
+  each) as the order allows, with one report per frame.
 - **[API Reference: Node View](API-Node-View)** - the one contract from
   the future style engine that is already public and stable: the table
   of callbacks your own UI tree implements so glintfx can inspect it.

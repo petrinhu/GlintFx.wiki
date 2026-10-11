@@ -79,7 +79,7 @@ include(FetchContent)
 FetchContent_Declare(
   glintfx
   GIT_REPOSITORY https://github.com/petrinhu/GlintFx.git
-  GIT_TAG        v1.2.3.0  # replace with the tag name you picked above
+  GIT_TAG        v0.6.1.0  # an example; replace with the tag name you picked above
 )
 FetchContent_MakeAvailable(glintfx)
 
@@ -104,12 +104,18 @@ checked directly against the repository, there is no entry on the
 them, so a tag's own message on the commit it marks (`git show <tag>`)
 is part of the real description of what changed, together with
 [`CHANGELOG.md`](https://github.com/petrinhu/GlintFx/blob/main/CHANGELOG.md),
-which is kept current release by release, one dated section per tag.
-glintfx's very first tag, `v0.2.0.0`, was pushed 05/09/2026 - the
-version-number table above tells you what each tag after it changed to
-earn its own bump. What has not changed since is the pre-1.0 caveat:
-until `MAJOR` reaches `1`, treat every tag, however recent, as still
-allowed to break API, ABI or file format at the next one.
+which has one dated section per tag except `0.4.1.0` through `0.5.2.0`:
+those were published without an entry, as the note in its `[0.6.0.0]`
+section explains. glintfx's very first tag, `v0.2.0.0`, was pushed
+05/09/2026 - the version-number table above tells you what each tag after
+it changed to earn its own bump. What has not changed since is the
+pre-1.0 caveat: until `MAJOR` reaches `1`, treat every tag, however
+recent, as still allowed to break API, ABI (the compiled binary interface
+that programs link against) or file format at the next one.
+
+**On Linux, pick `v0.6.1.0` or newer** if your program draws anything:
+earlier tags from `v0.4.0.0` on show only the first frame of a window
+(see the `[0.6.1.0]` section of `CHANGELOG.md`).
 
 ## See also
 

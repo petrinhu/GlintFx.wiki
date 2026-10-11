@@ -4,9 +4,9 @@ This is the area a consumer touches first: connecting to the display
 server and opening a real, visible window, tested and proven to behave
 the same way on Linux and Windows today (see [`docs/window-portability-matrix.md`](https://github.com/petrinhu/GlintFx/blob/main/docs/window-portability-matrix.md)
 for the exact, row-by-row proof). A window on its own has nothing drawn
-inside it - see [API Reference: Graphics Context](API-Graphics-Context)
-and [API Reference: Main Loop](API-Main-Loop) for the two pieces that
-build on top of a window to actually draw.
+inside it - see [API Reference: Graphics Context](API-Graphics-Context),
+[API Reference: Main Loop](API-Main-Loop) and [API Reference: Draw 2D](API-Draw-2D)
+for the pieces that build on top of a window to actually draw.
 
 Before reading this page, read [API Reference: Core](API-Core)'s "Error
 handling" section - every fallible function below returns a
@@ -108,6 +108,8 @@ write code that assumes input delivery exists.
   piece, opened on top of the window this page documents.
 - [API Reference: Main Loop](API-Main-Loop) - draws every frame, driven
   by a display, window and graphics context together.
+- [API Reference: Draw 2D](API-Draw-2D) - draws filled rectangles and
+  quadrilaterals inside that window.
 - [Getting Started](Getting-Started) - the full build-from-source
   walkthrough this example is drawn from, continued through opening a
   graphics context and running the loop.
