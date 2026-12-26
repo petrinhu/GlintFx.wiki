@@ -6,8 +6,14 @@ ellipses. For each call it says what appears on the screen, what you pass
 in, and which values are refused. It builds on [Draw 2D](API-Draw-2D), which
 explains the frame, the renderer and the frame report.
 
-Only the shapes that are finished are on this page. Drawing pictures onto
-shapes is still under review and is not covered here.
+This page describes the shape calls that paint with colors. To paint a
+picture onto triangles, use `fill_textured_triangles()` and
+`fill_indexed_textured_triangles()`, described in [Draw 2D](API-Draw-2D). The
+atlas calls `fill_atlas_triangles()` and `fill_indexed_atlas_triangles()` are
+named in [API Reference: Draw 2D](API-Draw-2D#other-calls-that-take-a-texture),
+under "Other calls that take a texture", and declared in
+[`renderer_2d.hpp`](https://github.com/petrinhu/GlintFx/blob/main/include/glintfx/draw2d/renderer_2d.hpp).
+Neither call has a page of its own in this wiki.
 
 ## Words used on this page
 
@@ -16,7 +22,7 @@ shapes is still under review and is not covered here.
   corner, with y growing down.
 - **World position**: a position in your own units, for example the units of
   your game world. A transform turns it into pixels.
-- **Draw call**: one instruction sent to the graphics card. The library gathers
+- **Draw call**: one instruction sent to the graphics card. glintfx gathers
   your pieces into as few draw calls as the order you ask for allows. The
   frame report counts them.
 - **Batch**: a group of drawing calls that share one transform. The transform
@@ -54,7 +60,7 @@ shapes is still under review and is not covered here.
   report counts the refused call and names the first reason.
 - **Frame report**: the counts that `finish_frame()` returns at the end of each
   frame.
-- **Continuous integration** (CI): an automatic check that builds the library
+- **Continuous integration** (CI): an automatic check that builds glintfx
   and runs its tests after each change, on several systems. When it fails, the
   change has a problem that must be fixed before anyone trusts it.
 
@@ -62,7 +68,7 @@ shapes is still under review and is not covered here.
 
 This page says what each call does for you. The exact signatures and every
 refusal live in the headers. The continuous integration runs the example
-below and reads some of the pixels it draws. It compares them with the colours
+below and reads some of the pixels it draws. It compares them with the colors
 listed in `tests/fixtures/shapes_probes.txt`. It does this on Windows and in a
 Fedora container on Linux. Ubuntu, Arch and CachyOS do not have this check yet.
 
@@ -90,7 +96,7 @@ green and a blue corner.
   make one triangle. Each vertex has a position in world units and a color.
 - `layer`: optional. It defaults to layer zero.
 
-The library copies what it needs during the call, so you can reuse or free
+glintfx copies what it needs during the call, so you can reuse or free
 your list as soon as the call returns. One call counts as one piece in the
 frame report, however many triangles it holds.
 
@@ -207,7 +213,7 @@ Outside, the hole never closes.
 
 ### On screen
 
-A filled ellipse. Its edge looks smooth, because the library draws the curve
+A filled ellipse. Its edge looks smooth, because glintfx draws the curve
 as many short straight segments, each one close to the true curve (see
 [How smooth curves are](#how-smooth-curves-are)). The example draws a green
 circle.
@@ -308,7 +314,7 @@ have no inside or outside, so they do not take it.
 ## How smooth curves are
 
 The edge of an ellipse and the rounded caps of a line are curves. The graphics
-card draws straight pieces only, so the library cuts each curve into short
+card draws straight pieces only, so glintfx cuts each curve into short
 straight segments. The setting that controls how short they are is
 `curve_max_error_pixels`. It belongs to the renderer's descriptor, and you
 pass it to `open()` when you make the renderer. Every curve that renderer
@@ -317,7 +323,7 @@ draws uses it.
 - **What you see:** `curve_max_error_pixels` is the largest gap, in pixels of
   the surface, between a true curve and the straight segments in its place. A
   smaller value gives a smoother curve, and it costs more triangles.
-- **Default:** 0.25 pixels. At this value a circle looks round.
+- **Default:** 0.25 pixels.
 - **Refused:** `open()` refuses any value that is not a finite number greater
   than zero. The refusal is `invalid_argument`, and it names
   `curve_max_error_pixels`. Nothing is made.
@@ -367,11 +373,11 @@ renderer.stroke_rect({{30.0, 190.0}, {100.0, 100.0}},
 The program is built with the project's CMake, and it is called `shapes`. Run
 it without arguments and it draws until you close its window. Run
 `shapes --frames N`, with N from 1 to 1000000, and it stops by itself after N
-drawn frames. It exits with 0 when it finishes, with 1 when a library step
+drawn frames. It exits with 0 when it finishes, with 1 when a glintfx step
 fails or a frame loses pieces, and with 2 when the command line is wrong.
 
 The example is a demonstration. It uses only the public API, and nothing in it
-becomes a rule of the library.
+becomes a rule of glintfx.
 
 ## What this page does not promise
 
@@ -379,12 +385,18 @@ becomes a rule of the library.
   draw calls, and that count is for you to measure.
 - That a curve is exact. Its edge stays within the distance you chose only
   while the two conditions in "How smooth curves are" above hold.
-- That the pixels the example draws are a rule of the library.
+- That the pixels the example draws are a rule of glintfx.
 - A color brighter than white on an 8-bit surface. A value above 1.0 is
   clipped by the surface.
 - Drawing from more than one thread at a time.
 - Surviving the loss of the graphics context by the driver.
-- Pictures drawn onto shapes. That is not on this page yet.
+- Pictures drawn onto shapes. The textured calls are described on
+  [Draw 2D](API-Draw-2D). The atlas calls `fill_atlas_triangles()` and
+  `fill_indexed_atlas_triangles()` are named in
+  [API Reference: Draw 2D](API-Draw-2D#other-calls-that-take-a-texture),
+  under "Other calls that take a texture", and declared in
+  [`renderer_2d.hpp`](https://github.com/petrinhu/GlintFx/blob/main/include/glintfx/draw2d/renderer_2d.hpp).
+  Neither call has a page of its own in this wiki.
 
 ## Related
 

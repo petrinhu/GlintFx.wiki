@@ -6,11 +6,16 @@ is used, and nothing here assumes you have built C++ software before.
 
 ## What glintfx is, in plain language
 
-glintfx is a **library**: a piece of software that does not run by itself,
-but that another program can use as a building block. Think of it like a
-box of tools a carpenter buys instead of forging from scratch - the
-carpenter still builds the actual piece of furniture, but does not have to
-also invent the hammer and the saw.
+glintfx is a **framework**: a piece of software that does not run by
+itself, but that runs the main loop of the program built on it and calls
+that program's own code at fixed moments, such as "update the game now"
+and "draw the frame now". Think of a theater: the theater runs the show
+and calls each actor on stage at the right moment, so each actor only has
+to know their own part. A **library** works the other way around. It is
+like a box of tools: the program picks up a tool when it needs one, and
+stays in charge of everything else.
+[Concepts](Concepts#framework-library-and-application) explains the
+difference.
 
 Concretely, glintfx aims to give a 2D game or app all of the following, so
 that whoever builds on top of it only has to write their own game or app
@@ -29,8 +34,8 @@ only planned - read that section before assuming a feature exists.
 - **[Getting Started](Getting-Started)** - how to get a copy of the source
   code onto your own computer, turn it into a working program (this is
   called "building" or "compiling"), and see it work for the first time.
-- **[Concepts](Concepts)** - the handful of ideas and words (library vs.
-  application, what a "build system" does, what the AGPL license asks of
+- **[Concepts](Concepts)** - the handful of ideas and words (framework,
+  library and application, what a "build system" does, what the AGPL license asks of
   you) that make the rest of this project's documentation make sense.
 - **[Pinning a Version](Pinning-a-Version)** - how to lock your own
   project to one exact, unchanging copy of glintfx, and what breaks if
@@ -68,28 +73,42 @@ section for what is still being built.
   minimized-then-restored window on Windows - the page
   says exactly which few effects still have no live proof on either
   system.
+- **[API Reference: Input](API-Input)** - the keyboard and the mouse of a
+  window: whether a key is down, how many times it was pressed, where the
+  mouse is, and every event in order. Gamepads and typed text are not here
+  yet.
 - **[API Reference: Draw 2D](API-Draw-2D)** - filled rectangles and
   quadrilaterals (four-cornered shapes) drawn into a graphics context, in
   layers, in as few draw calls (one instruction sent to the graphics card
-  each) as the order allows, with one report per frame.
+  each) as the order allows, with one report per frame. Its
+  [Textures](API-Draw-2D#textures) section is part of the texture API, which
+  is not yet called stable: see [In progress](#in-progress), below.
 - **[API Reference: Draw 2D shapes](API-Draw-2D-Shapes)** - the filled and
   outlined shapes (triangles, lines, rectangles, ellipses), the line caps,
   the outline alignments, and how smooth curves are drawn.
 - **[API Reference: PNG images](API-PNG)** - decoding a PNG file into
   pixels, making a texture from them, and reading what the file says about
-  its size, colour and text. Interlaced PNG files are not decoded yet.
+  its size, color and text. Interlaced PNG files are not decoded yet. The
+  texture is made by the texture API, which is not yet called stable.
 - **[API Reference: Node View](API-Node-View)** - the one contract from
   the future style engine that is already public and stable: the table
   of callbacks your own UI tree implements so glintfx can inspect it.
 
 ### In progress
 
-Areas whose public names are still under review. They are not finished, and
-they may change before they are called stable.
+Areas that are not yet called stable: their public names may still change
+before they are.
 
 - **[API Reference: Texture atlas](API-Texture-Atlas)** - packing many small
-  pictures into one texture, and where each one sits in it. Still under
-  review as part of the texture API (as of 2026-11-13).
+  pictures into one texture, and where each one sits in it. It belongs to the
+  texture API, as the [Textures](API-Draw-2D#textures) section of Draw 2D
+  does. Every version tag from `v0.7.0.0` on has that API, and it is not
+  yet called stable (as of 2026-12-22).
+- **[Organizing game objects](Organizing-Game-Objects)** - how to keep a
+  game's objects in plain structs and containers, update them in an order
+  you write once, and point at one that can go away. A draft written before
+  the code: the app module it builds on is not in any release yet, and its
+  names may still change (as of 2026-12-13).
 
 ### Experimental parts
 
@@ -98,13 +117,19 @@ Three parts of glintfx are installed with its headers but marked **experimental*
 ## A word about the license, before you invest time
 
 glintfx is licensed under the **GNU Affero General Public License v3.0 or
-later (AGPL-3.0-or-later)**. In short, and in plain language: you can use,
-study, and modify glintfx freely, but if you distribute a program built
-with it (including running it as a network service others connect to), you
-must also make the complete source code of your own program available
-under the same license. This is a real, meaningful obligation for
-commercial or closed-source use, not a formality - read the
-[full license text](https://github.com/petrinhu/GlintFx/blob/main/LICENSE)
-and the README's own "License" section before deciding to build on
-glintfx, especially if what you are building will not itself be open
-source.
+later (AGPL-3.0-or-later)**, with one additional permission for Valve's
+Steamworks SDK. In short, and in plain language: you can use, study, and
+modify glintfx freely, but if you distribute a program built with it
+(including running it as a network service others connect to), you must
+also make the complete source code of your own program available under the
+same license. The additional permission lets that program also use the
+Steamworks SDK, without Valve's own files in the source code you share. It
+does not let you keep your own code closed, and it gives you no right in
+Valve's software: you get the SDK from Valve and follow Valve's terms
+yourself. This is a real, meaningful obligation for commercial or
+closed-source use, not a formality: read the
+[full license text](https://github.com/petrinhu/GlintFx/blob/main/LICENSE),
+the [additional permission](https://github.com/petrinhu/GlintFx/blob/main/STEAMWORKS-EXCEPTION.md)
+and the README's own ["License"](https://github.com/petrinhu/GlintFx#license)
+section before deciding to build on glintfx, especially if what you are
+building will not itself be open source.
